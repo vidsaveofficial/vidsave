@@ -22,6 +22,7 @@ $('check').addEventListener('click',()=>{
  const p=h==='tiktok.com'||h.endsWith('.tiktok.com')?'TikTok':h==='instagram.com'||h.endsWith('.instagram.com')?'Instagram':h==='facebook.com'||h.endsWith('.facebook.com')||h==='fb.watch'?'Facebook':'';
  if(!p||!['http:','https:'].includes(u.protocol)){out.textContent=msg[lang].unknown;return}
  const a=document.createElement('a');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';a.textContent=msg[lang].open;
+  $('tiktokDownload').hidden = p !== 'TikTok';
  out.replaceChildren();const strong=document.createElement('strong');strong.textContent=msg[lang].detected+' '+p;out.append(strong,document.createElement('br'),a);
 });
 $('officialDownload').addEventListener('click',()=>{
