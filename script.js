@@ -24,6 +24,27 @@ $('check').addEventListener('click',()=>{
  const a=document.createElement('a');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';a.textContent=msg[lang].open;
  out.replaceChildren();const strong=document.createElement('strong');strong.textContent=msg[lang].detected+' '+p;out.append(strong,document.createElement('br'),a);
 });
+$('officialDownload').addEventListener('click',()=>{
+  const raw=$('url').value.trim();
+
+  try{
+    const u=new URL(raw);
+    const h=u.hostname.toLowerCase().replace(/^www\./,'');
+
+    if(
+      h==='tiktok.com' ||
+      h.endsWith('.tiktok.com')
+    ){
+      window.open(
+        u.href,
+        '_blank',
+        'noopener,noreferrer'
+      );
+    }
+  }catch{
+    alert(msg[lang].invalid);
+  }
+});
 const media=$('mediaFile'),prepare=$('prepare'),info=$('fileInfo'),result=$('fileResult');
 let activeUrls=[];
 function clearUrls(){activeUrls.forEach(URL.revokeObjectURL);activeUrls=[];}
