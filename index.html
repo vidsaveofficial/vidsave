@@ -15,7 +15,18 @@
 <div class="platforms"><span>♪ TikTok links</span><span>◎ Instagram links</span><span>f Facebook links</span></div></section>
 <section class="workspace" id="tools"><div class="section-head"><div><small class="eyebrow">VIDSAVE TOOLKIT</small><h2 data-en="Choose your workflow" data-si="ඔබට අවශ්‍ය ක්‍රමය තෝරන්න">Choose your workflow</h2></div><span class="vtag">V4</span></div>
 <div class="tabs"><button class="tab active" data-tab="link" data-en="Social link" data-si="Social link">Social link</button><button class="tab" data-tab="file" data-en="My video file" data-si="මගේ වීඩියෝ ගොනුව">My video file</button></div>
-<div id="linkPanel" class="panel"><label for="url" data-en="Paste a public post link" data-si="Public post link එක Paste කරන්න">Paste a public post link</label><div class="inputline"><input id="url" type="url" placeholder="https://..." autocomplete="url"><button id="check" class="primary" data-en="Check link →" data-si="Link පරීක්ෂා කරන්න →">Check link →</button></div><div id="linkResult" class="result" hidden></div><p class="note" data-en="This tool identifies supported links and opens the original post. It does not fetch social-platform videos or bypass restrictions." data-si="මෙය link හඳුනාගෙන මුල් post එක විවෘත කරයි. Social platform වීඩියෝ ලබාගැනීමක් හෝ සීමා මඟහැරීමක් සිදු නොකරයි.">This tool identifies supported links and opens the original post. It does not fetch social-platform videos or bypass restrictions.</p></div>
+<div id="linkPanel" class="panel"><label for="url" data-en="Paste a public post link" data-si="Public post link එක Paste කරන්න">Paste a public post link</label><div class="inputline"><input id="url" type="url" placeholder="https://..." autocomplete="url"><button id="check" class="primary" data-en="Check link →" data-si="Link පරීක්ෂා කරන්න →">Check link →</button></div><div id="linkResult" class="result" hidden></div>
+<div id="tiktokPreview" class="tiktok-preview" hidden></div>
+
+<div id="tiktokDownload" hidden>
+  <button id="officialDownload" type="button">
+    Open TikTok to Download
+  </button>
+  <p>
+    Use TikTok's Share → Save video option
+    when the creator allows downloads.
+  </p>
+</div><p class="note" data-en="This tool identifies supported links and opens the original post. It does not fetch social-platform videos or bypass restrictions." data-si="මෙය link හඳුනාගෙන මුල් post එක විවෘත කරයි. Social platform වීඩියෝ ලබාගැනීමක් හෝ සීමා මඟහැරීමක් සිදු නොකරයි.">This tool identifies supported links and opens the original post. It does not fetch social-platform videos or bypass restrictions.</p></div>
 <div id="filePanel" class="panel" hidden>
 <label for="mediaFile" data-en="Choose a video you own or have permission to use" data-si="ඔබට අයිති හෝ භාවිතයට අවසර ඇති වීඩියෝව තෝරන්න">Choose a video you own or have permission to use</label>
 <input id="mediaFile" type="file" accept="video/*,.mp4,.mov,.m4v,.webm">
