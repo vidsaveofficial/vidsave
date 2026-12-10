@@ -16,13 +16,76 @@ const msg={
  si:{invalid:'නිවැරදි Web link එකක් ඇතුළත් කරන්න.',unknown:'මෙය TikTok, Instagram හෝ Facebook link එකක් ලෙස හඳුනාගත නොහැක.',detected:'හඳුනාගත් Platform එක:',open:'මුල් post එක විවෘත කරන්න ↗',file:'තෝරාගත් ගොනුව:',choose:'පළමුව වීඩියෝ ගොනුවක් තෝරන්න.',loading:'Audio Converter එක Load වෙමින්…',converting:'Audio එක MP3 බවට Convert වෙමින්…',done:'ඔබේ ගොනුව සූදානම්.',failed:'Conversion අසාර්ථකයි. කුඩා MP4 වීඩියෝවක් සහ නව Browser එකක් භාවිතා කරන්න.',unsupported:'Converter එක Load කළ නොහැක. Internet සම්බන්ධතාව පරීක්ෂා කර නැවත උත්සාහ කරන්න.',large:'මෙම ගොනුව විශාලයි. Conversion එකට කාලය හෝ Memory වැඩිපුර අවශ්‍ය විය හැක.'}
 };
 $('check').addEventListener('click',()=>{
- const raw=$('url').value.trim(),out=$('linkResult');out.hidden=false;let u;
- try{u=new URL(raw)}catch{out.textContent=msg[lang].invalid;return}
+ 
+$('check').addEventListener('click',()=>{
+ const raw=$('url').value.trim();
+ const out=$('linkResult');
+ const preview=$('tiktokPreview');
+
+ out.hidden=false;
+ preview.hidden=true;
+ preview.replaceChildren();
+
+ let u;
+
+ try {
+   u=new URL(raw);
+ } catch {
+   out.textContent=msg[lang].invalid;
+   return;
+ }
+
  const h=u.hostname.toLowerCase().replace(/^www\./,'');
- const p=h==='tiktok.com'||h.endsWith('.tiktok.com')?'TikTok':h==='instagram.com'||h.endsWith('.instagram.com')?'Instagram':h==='facebook.com'||h.endsWith('.facebook.com')||h==='fb.watch'?'Facebook':'';
- if(!p||!['http:','https:'].includes(u.protocol)){out.textContent=msg[lang].unknown;return}
- const a=document.createElement('a');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';a.textContent=msg[lang].open;
- out.replaceChildren();const strong=document.createElement('strong');strong.textContent=msg[lang].detected+' '+p;out.append(strong,document.createElement('br'),a);
+
+ const p=
+   h==='tiktok.com'||h.endsWith('.tiktok.com')?'TikTok':
+   h==='instagram.com'||h.endsWith('.instagram.com')?'Instagram':
+   h==='facebook.com'||h.endsWith('.facebook.com')||h==='fb.watch'?'Facebook':'';
+
+ if(!p||!['http:','https:'].includes(u.protocol)){
+   out.textContent=msg[lang].unknown;
+   return;
+ }
+
+ const a=document.createElement('a');
+ a.href=u.href;
+ a.target='_blank';
+ a.rel='noopener noreferrer';
+ a.textContent=msg[lang].open;
+
+ out.replaceChildren();
+
+ const strong=document.createElement('strong');
+ strong.textContent=msg[lang].detected+' '+p;
+
+ out.append(strong,document.createElement('br'),a);
+
+ if(p==='TikTok'){
+   const match=u.pathname.match(
+     /\/(?:video|share\/video|player\/v1)\/(\d+)/
+   );
+
+   if(match){
+     const frame=document.createElement('iframe');
+
+     frame.src='https://www.tiktok.com/player/v1/'+
+       match[1]+'?controls=1&music_info=1&description=1';
+
+     frame.title='TikTok Video Preview';
+     frame.allow='fullscreen; encrypted-media; picture-in-picture';
+     frame.allowFullscreen=true;
+     frame.loading='lazy';
+
+     preview.append(frame);
+     preview.hidden=false;
+   }else{
+     const note=document.createElement('p');
+     note.textContent=lang==='si'
+       ?'මෙම Link එකෙන් Preview ID එක හඳුනාගත නොහැක. මුල් Post එක විවෘත කරන්න.'
+       :'Preview is unavailable for this link. Open the original post.';
+     out.append(note);
+   }
+ }
 });
 const media=$('mediaFile'),prepare=$('prepare'),info=$('fileInfo'),result=$('fileResult');
 let activeUrls=[];
